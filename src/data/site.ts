@@ -14,6 +14,7 @@ export type Tenant = {
   phone?: string;
   phoneTel?: string;
   href?: string;
+  logo?: string;
 };
 
 export const tenants: Tenant[] = [
@@ -24,6 +25,7 @@ export const tenants: Tenant[] = [
     phone: "881 489 851",
     phoneTel: "+48881489851",
     href: "https://medi3.pl",
+    logo: "/logos/medi3.png",
   },
   {
     name: "Wellbi Medical Center",
