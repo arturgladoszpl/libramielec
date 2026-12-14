@@ -30,6 +30,22 @@ const {
         }
       })();
     </script>
+    <!--
+      Cloudflare Web Analytics – ręczny fragment JS (automatyczne wstawianie w panelu Cloudflare jest wyłączone).
+      Ładuje się tylko na publicznych adresach z listy, nie lokalnie (localhost) ani na podglądach.
+      Bez plików cookies i danych osobowych – nie wymaga banera zgody. Token witryny jest publiczny.
+    -->
+    <script is:inline>
+      (function() {
+        var PUBLICZNE = ["libramielec.pl", "www.libramielec.pl"];
+        if (PUBLICZNE.indexOf(location.hostname) === -1) return;
+        var s = document.createElement("script");
+        s.type = "module";
+        s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        s.setAttribute("data-cf-beacon", '{"token": "4b30d326a5f547c6a070c94b39316624"}');
+        document.head.appendChild(s);
+      })();
+    </script>
   </head>
   <body class="min-h-screen flex flex-col">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50
